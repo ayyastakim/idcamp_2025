@@ -1,0 +1,66 @@
+Buatkan aplikasi dengan data dari Dicoding Event API untuk menampilkan list acara yang ada di Dicoding Event.
+
+Fitur yang harus ada pada aplikasi:
+
+1. Menampilkan 2 Jenis List Event dengan 
+   a). Bottom Navigation: Menampilkan 2 menu fragment dengan menggunakan Bottom Navigation, yakni
+       - event yang aktif/akan datang 
+       - event yang sudah selesai
+   b). Menampilkan list data event dari API dengan data minimal berupa
+       - gambar(imageLogo/mediaCover) 
+       - nama acara (name)
+
+2. Menampilkan Halaman Detail Event
+   a). Terdapat informasi detail dari sebuah event. Berikut beberapa informasi yang wajib ditampilkan pada halaman aplikasi. 
+       - Gambar(imageLogo/mediaCover) 
+       - Nama acara (name)
+       - Penyelenggara acara (ownerName)
+       - Waktu acara (beginTime)
+       - Sisa kuota (quota - registrant)
+       - Deskripsi acara (description)
+       - Terdapat tombol untuk membuka link acara (link)
+
+3. Menampilkan Indikator Loading
+   a). Terdapat indikator loading saat aplikasi memuat data di semua bagian yang mengambil data dari API.
+
+Kerangka tampilan yang bisa Anda gunakan sebagai referensi terdapat pada file gambar yang saya berikan (kerangka-tampilan.jpeg)
+
+4. Resources
+Dokumentasi Dicoding Events API:
+https://event-api.dicoding.dev/
+Gunakan endpoint berikut untuk mendapatkan data dari API, klik untuk melihat contoh penggunaannya.
+- Event yang aktif (akan datang): https://event-api.dicoding.dev/events?active=1
+- Event yang sudah selesai: https://event-api.dicoding.dev/events?active=0
+- Search event: https://event-api.dicoding.dev/events?active=-1&q={keyword}
+- Detail event: https://event-api.dicoding.dev/events/{id}
+
+JANGAN MENGUBAH plugins dan android di build.gradle.kts (Module :app) cukup tambahkan viewBinding, permission Internet, imnplementation library yang diperlukan agar tidak ada error di gradle-nya.
+Saya menggunakan Empty Views Activity dan xml bukan compose dengan build configuration Kotlin DSL
+
+Buatkan pula "Kriteria Opsional" berikut
+
+Selain kriteria utama, terdapat kriteria opsional yang dapat Anda penuhi agar mendapat nilai yang lebih tinggi.
+
+1. Membuat Halaman Home
+   Membuat menu Fragment baru pada Bottom Navigation dengan konten minimal sebagai berikut.
+   - Menampilkan maksimal 5 event yang sedang aktif (akan datang) dalam bentuk Horizontal RecyclerView atau Carousel atau Banner.
+   - Menampilkan maksimal 5 event yang sudah selesai.
+
+2. Membuat Fitur Pencarian
+  - Menggunakan SearchBar atau SearchView untuk kolom pencarian.
+  - Pencarian event menggunakan data dari endpoint pencarian dan berjalan dengan baik.
+    Contoh endpoint pencarian semua event dengan kata kunci devcoach.
+    https://event-api.dicoding.dev/events?active=-1&q=devcoach
+
+3. Mengimplementasikan Android Architecture Component
+   a). Menerapkan Android Architecture Component (minimal ViewModel) dengan benar untuk data yang diambil dari API. 
+   b). Aplikasi bisa menjaga data yang sudah dimuat ketika terjadi pergantian orientasi dari portrait ke landscape atau sebaliknya.
+       - Periksalah dengan cara matikan koneksi internet dan ganti orientasi device. Jika muncul loading lagi, artinya proses menjaga data gagal.
+
+4. Mengimplementasikan Error Handling
+   Aplikasi bisa memberikan pesan error jika data tidak berhasil ditampilkan, misalnya ketika tidak ada internet atau ketika gagal mendapatkan data dari API.
+
+5. Meningkatkan Kualitas Kode
+   Tidak lebih dari 10 warning (typo tidak dihitung) ketika melakukan Inspect Code (Code → Inspect Code).
+
+Kerangka tampilan yang bisa Anda gunakan sebagai referensi tertera pada file (kerangka-tampilan-update.jpeg)
